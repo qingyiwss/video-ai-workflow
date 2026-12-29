@@ -28,18 +28,6 @@ WORK = ROOT / "_verify"
 CACHE = ROOT / "_verify" / "history.json"
 
 
-def find_node():
-    """找 node.exe —— 与 paths.py 同逻辑"""
-    w = shutil.which("node")
-    if w:
-        return w
-    for c in [r"D:\Dev\tools\node\node.exe",
-              r"C:\Program Files\nodejs\node.exe"]:
-        if Path(c).exists():
-            return c
-    return "node"
-
-
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True,
                           encoding="utf-8", errors="ignore", **kw)
@@ -81,7 +69,7 @@ def prep():
 
 def stills(t):
     """四画幅静帧 → 拼成一张"""
-    node = find_node()
+    node = P.node or "node"
     ff = P.ffmpeg
     out = []
     env = os.environ.copy()
@@ -124,7 +112,7 @@ def overflow_check(t):
     不自己实现浏览器初始化：canvas.html 依赖 window.__KIT__ / __DEF__，
     还要等 initScene()。抄错一步就得到 stage 0x0。
     """
-    node = find_node()
+    node = P.node or "node"
     js = ROOT / "_verify" / "check.cjs"
     js.write_text(r"""
 const puppeteer = require(process.env.KAZI_PUPPETEER);

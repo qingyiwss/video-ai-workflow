@@ -194,3 +194,60 @@ def test_font_check_collects_from_json(tmp_path):
     assert "题" in chars
     assert "注" in chars
     assert "释" in chars
+
+
+# ══════════════════════════════════════════════════════════
+# 文档一致性与跨平台路径回归测试
+# ══════════════════════════════════════════════════════════
+
+def test_pitfalls_count_consistent():
+    """PITFALLS.md 标题及各文档中的踩坑计数必须与实际条目数一致"""
+    import re
+
+    pitfalls = (ROOT / "docs" / "PITFALLS.md").read_text(encoding="utf-8")
+    headings = re.findall(r"^## 坑 \d+", pitfalls, flags=re.M)
+    count = len(headings)
+    assert count > 0
+
+    first_line = pitfalls.splitlines()[0]
+    assert f"{count} 个" in first_line, f"PITFALLS.md 标题未匹配 {count}: {first_line}"
+
+    readme_en = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"{count} pitfalls" in readme_en
+    assert f"All {count} entries" in readme_en
+
+    readme_zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+    assert f"{count} 个踩过的坑" in readme_zh
+    assert f"{count} 条" in readme_zh
+
+    getting_started = (ROOT / "docs" / "GETTING-STARTED.md").read_text(encoding="utf-8")
+    assert f"{count} 个坑" in getting_started
+
+
+def test_bash_blocks_clean():
+    """bash 代码块内不得有全角 ＃ 注释或用 python 运行 .cjs 文件"""
+    for rel in ("README.md", "README.zh-CN.md", "docs/GETTING-STARTED.md"):
+        lines = (ROOT / rel).read_text(encoding="utf-8").splitlines()
+        in_bash = False
+        for i, line in enumerate(lines, 1):
+            stripped = line.strip()
+            if stripped.startswith("```bash"):
+                in_bash = True
+                continue
+            if in_bash and stripped.startswith("```"):
+                in_bash = False
+                continue
+            if in_bash:
+                assert not line.lstrip().startswith("＃"), f"{rel}:{i} 含全角 ＃: {line}"
+                assert not ("python" in line and ".cjs" in line), f"{rel}:{i} 误用 python 跑 .cjs: {line}"
+
+
+def test_paths_node_and_no_personal_hardcode():
+    """P.node 应指向可用可执行文件，且验证脚本不含个人 Windows 路径"""
+    from paths import P
+
+    assert P.node and Path(P.node).exists(), f"P.node 无效: {P.node!r}"
+    for rel in ("_verify.py", "_assert.py"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert r"D:\Dev" not in text and "D:/Dev" not in text, f"{rel} 含硬编码 D:/Dev 路径"
+

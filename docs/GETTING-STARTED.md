@@ -76,9 +76,9 @@ vendor/audiocpp/audiocpp_cli.exe
 ### ② CosyVoice3 模型（2.1 GB）
 
 ```bash
-＃ 手动下载
-＃ https://huggingface.co/cstr/cosyvoice3-0.5b-2512-GGUF
-＃ 保存为 models/cosyvoice3-q8_0.gguf
+# 手动下载
+# https://huggingface.co/cstr/cosyvoice3-0.5b-2512-GGUF
+# 保存为 models/cosyvoice3-q8_0.gguf
 ```
 
 或设置环境变量指向已有文件：
@@ -243,10 +243,10 @@ python ../tools/lint_script.py script.md
 ## 3.4 配音
 
 ```bash
-＃ 自动选后端
+# 自动选后端
 python ../tools/gen_voice.py .
 
-＃ 或指定
+# 或指定
 python ../tools/gen_voice.py . --backend edge-tts --voice zh-CN-YunxiNeural
 ```
 
@@ -267,7 +267,7 @@ report.txt         配音报告
 **TTS 每句开头结尾自带静音长短不一，句内逗号也有的一口气念过去、有的拖很久。**
 
 ```bash
-＃ 建适配目录（工具要求固定格式）
+# 建适配目录（工具要求固定格式）
 python ../tools/prep_pace.py .
 
 python ../tools/pace.py pace-in pace-out --report pace.tsv
@@ -382,10 +382,10 @@ python ../tools/gate1.py .
 ### 渲染
 
 ```bash
-＃ 全片
+# 全片
 node ../canvas/render.cjs . 9:16
 
-＃ 只渲一段（先验证）
+# 只渲一段（先验证）
 node ../canvas/render.cjs . 9:16 still 12.5 out.png
 ```
 
@@ -412,19 +412,19 @@ python ../tools/mix.py . --bgm bgm.wav --out mix.wav
 **然后归一化（关键）：**
 
 ```bash
-＃ ① 压缩
+# ① 压缩
 ffmpeg -y -i mix.wav -af \
   "acompressor=threshold=-24dB:ratio=4:attack=5:release=150:makeup=14" \
   -ar 48000 _c.wav
 
-＃ ② 限幅
+# ② 限幅
 ffmpeg -y -i _c.wav -af "alimiter=limit=0.87:attack=2:release=30:level=0" \
   -ar 48000 _l.wav
 
-＃ ③ 精确增益（目标 -14 LUFS，峰值不超 -1.2）
+# ③ 精确增益（目标 -14 LUFS，峰值不超 -1.2）
 ffmpeg -i _l.wav -af loudnorm=print_format=json -f null -
-＃ 看输出里的 input_i 和 input_tp，算：
-＃   gain = min(-14.0 - input_i, -1.2 - input_tp)
+# 看输出里的 input_i 和 input_tp，算：
+#   gain = min(-14.0 - input_i, -1.2 - input_tp)
 ffmpeg -y -i _l.wav -af "volume=+X.XdB" -ar 48000 mix-final.wav
 ```
 
@@ -507,7 +507,7 @@ ffmpeg -ss 3.0 -i FINAL.mp4 -frames:v 1 check-01.png
 ## 3.12 发布物料
 
 ```bash
-python ../tools/gen_cover.cjs . canvas.html 3.5 ./cover 16:9
+node ../tools/gen_cover.cjs . canvas.html 3.5 ./cover 16:9
 ```
 
 **按片源比例出图：**
@@ -569,6 +569,6 @@ python ../tools/gen_cover.cjs . canvas.html 3.5 ./cover 16:9
 
 # 五、下一步
 
-- 看 `docs/PITFALLS.md` —— 36 个坑，先看最狠的 5 条
+- 看 `docs/PITFALLS.md` —— 39 个坑，先看最狠的 5 条
 - 看 `工作流.md` —— 完整方法，含所有参数依据
 - 看 `docs/TTS-PLANS.md` —— 换 TTS 后端

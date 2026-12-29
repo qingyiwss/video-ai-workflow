@@ -221,9 +221,7 @@ const puppeteer = require(process.env.KAZI_PUPPETEER || 'puppeteer-core');
     env["KAZI_PUPPETEER"] = P.puppeteer or "puppeteer-core"
     env["KAZI_LAYOUT"] = str(ROOT / "canvas" / "layout.js")
     env["NO_PROXY"] = "*"
-    node = P.__dict__.get("node") or "node"
-    import shutil
-    node = shutil.which("node") or "D:/Dev/tools/node/node.exe"
+    node = P.node or "node"
 
     r = subprocess.run([node, str(js)], capture_output=True, text=True,
                        encoding="utf-8", errors="ignore", env=env)
