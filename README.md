@@ -170,7 +170,7 @@ signal to satisfy the detector.
 │
 ├── docs/
 │   ├── GETTING-STARTED.md  detailed walkthrough
-│   ├── PITFALLS.md         ★ 36 pitfalls, symptom → cause → fix
+│   ├── PITFALLS.md         ★ 39 pitfalls, symptom → cause → fix
 │   └── TTS-PLANS.md        TTS tier comparison
 │
 └── demo/                   sample project
@@ -181,32 +181,32 @@ signal to satisfy the detector.
 ## Making your own video
 
 ```bash
-＃ 1. One video, one directory
+# 1. One video, one directory
 mkdir my-video && cd my-video
 
-＃ 2. Write the script (format in 工作流 §2.13)
-＃    [01 opening]
-＃    First a word: *kayzi*, the frame the picture moves. | 0.5
+# 2. Write the script (format in 工作流 §2.13)
+#    [01 opening]
+#    First a word: *kayzi*, the frame the picture moves. | 0.5
 
-＃ 3. Script health check
+# 3. Script health check
 python ../tools/lint_script.py script.md
 
-＃ 4. Voice
+# 4. Voice
 python ../tools/gen_voice.py . --backend edge-tts
 
-＃ 5. Align
+# 5. Align
 python ../tools/align.py .
 
-＃ 6. ⚠️ Gate 1: timeline sign-off (the most important gate)
+# 6. ⚠️ Gate 1: timeline sign-off (the most important gate)
 python ../tools/gate1.py .
 
-＃ 7. Visuals (write scene-def.json, then render)
-python ../canvas/render.cjs . 9:16
+# 7. Visuals (write scene-def.json, then render)
+node ../canvas/render.cjs . 9:16
 
-＃ 8. Mix
+# 8. Mix
 python ../tools/mix.py . --bgm bgm.wav
 
-＃ 9. Check
+# 9. Check
 python ../tools/kazi_check.py FINAL.mp4 --timeline timeline.json
 ```
 
@@ -267,7 +267,7 @@ method stabilized:
 - 4 re-voice runs, because a hand-copied line list silently dropped keyword markers
 - 1 sync rate stuck at 60 %, because subtle motions are invisible to grayscale detection
 
-**All 36 entries in [docs/PITFALLS.md](docs/PITFALLS.md) cost a rework cycle.**
+**All 39 entries in [docs/PITFALLS.md](docs/PITFALLS.md) cost a rework cycle.**
 
 ---
 

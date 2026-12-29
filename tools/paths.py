@@ -117,6 +117,33 @@ def _find_chrome():
 
 
 # ══════════════════════════════════════════════════════════
+# Node.js
+# ══════════════════════════════════════════════════════════
+
+def _find_node():
+    env = os.environ.get("KAZI_NODE")
+    if env and Path(env).exists():
+        return str(Path(env).resolve())
+    cfg = _from_cfg("node", "path")
+    if cfg and Path(cfg).exists():
+        return str(Path(cfg).resolve())
+    w = shutil.which("node")
+    if w:
+        return w
+    if platform.system() == "Windows":
+        cands = [
+            r"C:\Program Files\nodejs\node.exe",
+            os.path.expanduser(r"~\scoop\shims\node.exe"),
+        ]
+    else:
+        cands = ["/usr/local/bin/node", "/opt/homebrew/bin/node"]
+    for c in cands:
+        if Path(c).exists():
+            return str(Path(c).resolve())
+    return ""
+
+
+# ══════════════════════════════════════════════════════════
 # puppeteer-core
 # ══════════════════════════════════════════════════════════
 
@@ -341,6 +368,7 @@ class Paths:
             "ffmpeg": lambda: _find_ffmpeg("ffmpeg"),
             "ffprobe": lambda: _find_ffmpeg("ffprobe"),
             "chrome": _find_chrome,
+            "node": _find_node,
             "puppeteer": _find_puppeteer,
             "audiocpp": _find_audiocpp,
             "model": _find_model,
@@ -362,7 +390,7 @@ class Paths:
         missing = []
         for n in names:
             v = getattr(self, n)
-            if not v or (n in ("ffmpeg","ffprobe","chrome","audiocpp","model","ref")
+            if not v or (n in ("ffmpeg","ffprobe","chrome","node","audiocpp","model","ref")
                          and not Path(v).exists()):
                 missing.append(n)
         if not missing:
@@ -379,6 +407,7 @@ class Paths:
             "ffprobe": "  跟 ffmpeg 一起装的，检查 PATH",
             "chrome": "  装 Chrome，或设置 KAZI_CHROME=/path/to/chrome\n"
                       "  （Edge 也行，会自动找）",
+            "node": "  装 Node.js 18+，或设置 KAZI_NODE=/path/to/node",
             "audiocpp": "  从 GitHub Releases 下载，放到 vendor/audiocpp/\n"
                         "  或设置 KAZI_AUDIOCPP=/path/to/audiocpp_cli",
             "model": "  下载 cosyvoice3-q8_0.gguf（2.1GB），放到 models/\n"
@@ -412,7 +441,7 @@ def load_project_config(project_dir):
 
 if __name__ == "__main__":
     print("路径解析结果：\n")
-    for k in ["root","ffmpeg","ffprobe","chrome","puppeteer",
+    for k in ["root","ffmpeg","ffprobe","chrome","node","puppeteer",
               "audiocpp","model","ref","whisper","sfx","bgm"]:
         v = getattr(P, k)
         if k == "ref_text":

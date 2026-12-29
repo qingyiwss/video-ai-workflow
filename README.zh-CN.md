@@ -37,13 +37,13 @@
 ## 3 分钟跑起来
 
 ```bash
-＃ 1. 克隆
+# 1. 克隆
 git clone <repo> && cd <repo>
 
-＃ 2. 装依赖（自动检测你的硬件，推荐合适的 TTS 方案）
+# 2. 装依赖（自动检测你的硬件，推荐合适的 TTS 方案）
 python setup.py
 
-＃ 3. 做个示例视频
+# 3. 做个示例视频
 python make_demo.py
 ```
 
@@ -163,7 +163,7 @@ python make_demo.py
 ├── docs/
 │   ├── TTS-PLANS.md        TTS 方案对比
 │   ├── GETTING-STARTED.md  详细上手
-│   ├── PITFALLS.md         ★ 44 个踩过的坑
+│   ├── PITFALLS.md         ★ 39 个踩过的坑
 │   └── PRINCIPLES.md       原理与依据
 │
 └── demo/                   示例项目
@@ -174,32 +174,32 @@ python make_demo.py
 ## 一条片子怎么走
 
 ```bash
-＃ 1. 建项目目录（一条片子一个目录）
+# 1. 建项目目录（一条片子一个目录）
 mkdir my-video && cd my-video
 
-＃ 2. 写稿（格式见 工作流 2.13）
-＃    [01 开场]
-＃    先说个词，叫卡字，就是画面动的那一下，正好跟字对上。 | 0.5
+# 2. 写稿（格式见 工作流 2.13）
+#    [01 开场]
+#    先说个词，叫卡字，就是画面动的那一下，正好跟字对上。 | 0.5
 
-＃ 3. 稿子体检
+# 3. 稿子体检
 python ../tools/lint_script.py script.md
 
-＃ 4. 配音
+# 4. 配音
 python ../tools/gen_voice.py . --backend edge-tts
 
-＃ 5. 对齐
+# 5. 对齐
 python ../tools/align.py .
 
-＃ 6. ⚠️ 闸门 1：时间表定稿（最关键的一关）
+# 6. ⚠️ 闸门 1：时间表定稿（最关键的一关）
 python ../tools/gate1.py .
 
-＃ 7. 画面（写 scene-def.json，然后渲染）
+# 7. 画面（写 scene-def.json，然后渲染）
 node ../canvas/render.cjs . 9:16
 
-＃ 8. 混音
+# 8. 混音
 python ../tools/mix.py . --bgm bgm.wav
 
-＃ 9. 检查
+# 9. 检查
 python ../tools/kazi_check.py FINAL.mp4 --timeline timeline.json
 ```
 
@@ -255,7 +255,7 @@ python ../tools/kazi_check.py FINAL.mp4 --timeline timeline.json
 - 4 次重配音，因为手抄 PLAN 丢了关键词标记
 - 1 次卡字率 60%，因为小动作在灰度检测下测不出来
 
-**`docs/PITFALLS.md` 里 44 条，每条都是一次返工。**
+**`docs/PITFALLS.md` 里 39 条，每条都是一次返工。**
 
 ---
 
